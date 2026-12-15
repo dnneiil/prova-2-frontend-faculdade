@@ -1,0 +1,8 @@
+node_modules
+public
+.env
+.git
+storage/users/*
+!storage/users/.gitkeep
+docs
+*.md

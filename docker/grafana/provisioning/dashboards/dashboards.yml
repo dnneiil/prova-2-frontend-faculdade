@@ -1,0 +1,10 @@
+# Onde estão os painéis em JSON (versionados no repositório)
+apiVersion: 1
+
+providers:
+  - name: prova-2
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards
