@@ -5,4 +5,4 @@ public
 storage/users/*
 !storage/users/.gitkeep
 docs
-*.md
+README.md

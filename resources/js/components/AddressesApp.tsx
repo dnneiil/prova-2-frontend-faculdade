@@ -114,7 +114,7 @@ export function AddressesApp() {
             <div className="col-lg-8 d-flex flex-column gap-3">
                 <Alert variant="danger" message={error || list.error} onClose={handleCloseError} />
                 <Alert variant="success" message={success} onClose={handleCloseSuccess} />
-                <Pagination page={list.page} total={list.result?.total ?? 0} hasPrevious={list.hasPrevious} hasNext={list.hasNext} onPrevious={list.goPrevious} onNext={list.goNext} />
+                <Pagination page={list.page} total={list.result?.total ?? 0} isPreviousAvailable={list.isPreviousAvailable} isNextAvailable={list.isNextAvailable} onPrevious={list.goPrevious} onNext={list.goNext} />
                 {list.isLoading && <Loading />}
                 {!list.isLoading && <DataTable items={list.items} columns={columns} emptyMessage="Você ainda não tem endereços." />}
             </div>

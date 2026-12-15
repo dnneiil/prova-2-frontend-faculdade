@@ -30,11 +30,9 @@ export interface ClientToServerEvents {
     "chat:typing": (payload: { roomId: number }) => void
 }
 
-/** O que o navegador RECEBE: o que volta do exchange (e as respostas ao próprio socket) */
+/** O que o navegador RECEBE: só o que volta do exchange (o Event nunca responde direto) */
 export interface ServerToClientEvents {
-    "chat:joined": (payload: { roomId: number }) => void
     "chat:online": (payload: { roomId: number; users: OnlineUser[] }) => void
     "chat:message": (payload: ChatMessage) => void
     "chat:typing": (payload: TypingPayload) => void
-    "chat:error": (payload: { message: string }) => void
 }

@@ -12,6 +12,7 @@ flowchart LR
     subgraph edge["edge-network (fronteira)"]
         nginx["nginx-container<br/>:8080 publicada"]
         grafana["grafana-container<br/>:3002 publicada"]
+        hmr["nodevitehmr-container<br/>vite (HMR, só profile dev)<br/>:5173 publicada"]
     end
 
     subgraph ponte["nas DUAS redes (ponte)"]
@@ -42,6 +43,7 @@ flowchart LR
     browser --> grafana
     ia -->|"POST /mcp"| mcp
 
+    hmr -.->|"/api e /socket.io (dev)"| nginx
     vite -->|escreve| vol
     vol -->|"lê (ro)"| nginx
 
@@ -66,6 +68,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | nginx-container | sim | não | 8080 |
 | nodevitecompiler-container | não | não | não |
+| nodevitehmr-container (só com `--profile dev`) | sim | não | 5173 |
 | nodeweb-container, nodewebsocket-container | sim | sim (ponte) | não |
 | nodemcp-container | sim | sim (ponte) | 3003 |
 | nodeworkersavemessage-container, nodeworkersyncelastic-container, nodecommand-container | não | sim | não |

@@ -17,13 +17,13 @@ const COLUMNS: Column<User>[] = [
 
 /** V2: diretório de usuários, paginado, com o selo HIT/MISS do cache */
 export function UsersApp() {
-    const { items, result, cache, error, isLoading, page, hasNext, hasPrevious, goNext, goPrevious } =
+    const { items, result, cache, error, isLoading, page, isNextAvailable, isPreviousAvailable, goNext, goPrevious } =
         usePaginated<User>((pageNumber, signal) => listUsersApi(pageNumber, 10, signal), "users")
 
     return (
         <section className="d-flex flex-column gap-3">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <Pagination page={page} total={result?.total ?? 0} hasPrevious={hasPrevious} hasNext={hasNext} onPrevious={goPrevious} onNext={goNext} />
+                <Pagination page={page} total={result?.total ?? 0} isPreviousAvailable={isPreviousAvailable} isNextAvailable={isNextAvailable} onPrevious={goPrevious} onNext={goNext} />
                 <CacheBadge cache={cache} />
             </div>
             <Alert variant="danger" message={error} />

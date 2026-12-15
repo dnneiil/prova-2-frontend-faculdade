@@ -6,7 +6,8 @@ import PresenceService from '../../Services/PresenceService.js'
 /**
  * chat:join { roomId }: entra na sala de um curso. Não grava nada no banco.
  * Quem entra vem do TOKEN (socket.data.userId); a matrícula (N×N) é conferida pelo Service.
- * Depois de entrar, publica no exchange a lista de quem está online na sala (todos recebem).
+ * Depois de entrar, publica no exchange a lista de quem está online na sala (todos recebem, inclusive quem entrou:
+ * é assim que a tela sabe que a entrada deu certo). O Event não entrega nada direto na tela.
  */
 async function leaveCurrentRoom(socket, notify) {
     const previous = socket.data.roomId
@@ -27,8 +28,8 @@ export default createEvent({
         const roomId = Number(payload?.roomId)
         const { userId, name } = socket.data
 
+        // Sem a matrícula (N×N), não entra: o Event não responde nada à tela, só ignora
         if (!await ChatService.canJoin(userId, roomId)) {
-            socket.emit('chat:error', { message: 'Você não está matriculado neste curso' })
             return
         }
 
@@ -42,7 +43,6 @@ export default createEvent({
         socket.data.roomId = roomId
         await PresenceService.join(roomId, socket.id, { id: userId, name })
 
-        socket.emit('chat:joined', { roomId })
         await notify('chat:online', { roomId, users: await PresenceService.list(roomId) })
     }
 })

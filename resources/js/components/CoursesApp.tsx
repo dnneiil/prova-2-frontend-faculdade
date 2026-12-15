@@ -104,7 +104,7 @@ export function CoursesApp() {
                 <Alert variant="danger" message={error || list.error} onClose={handleCloseError} />
                 <Alert variant="success" message={success} onClose={handleCloseSuccess} />
                 <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <Pagination page={list.page} total={list.result?.total ?? 0} hasPrevious={list.hasPrevious} hasNext={list.hasNext} onPrevious={list.goPrevious} onNext={list.goNext} />
+                    <Pagination page={list.page} total={list.result?.total ?? 0} isPreviousAvailable={list.isPreviousAvailable} isNextAvailable={list.isNextAvailable} onPrevious={list.goPrevious} onNext={list.goNext} />
                     <CacheBadge cache={list.cache} />
                 </div>
                 {list.isLoading && <Loading />}

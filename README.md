@@ -95,6 +95,23 @@ Públicas: `POST /login`, `POST /users`. **Todo o resto exige o cookie `auth_tok
 | `GET /search/users?q=` | busca no Elasticsearch (multi_match + fuzziness), paginada |
 | `GET /metrics` | métricas do Prometheus (só rede interna) |
 
+## Resultados das provas
+
+Os resultados de todos os testes abaixo (redes, portas recusando, cache, busca, `/metrics`, MCP e os logs dos workers) foram gerados com o projeto no ar e estão em **[docs/provas.md](docs/provas.md)**. Para gerar de novo:
+
+```sh
+bash scripts/provas.sh
+```
+
+Prints:
+
+- Duas abas conversando no chat: [docs/img/chat.png](docs/img/chat.png)
+- Painel do Grafana com tráfego: [docs/img/grafana.png](docs/img/grafana.png)
+
+![Chat em duas abas](docs/img/chat.png)
+
+![Painel do Grafana](docs/img/grafana.png)
+
 ## Como provar cada servidor
 
 Para os `curl` com login, pegue um token primeiro:

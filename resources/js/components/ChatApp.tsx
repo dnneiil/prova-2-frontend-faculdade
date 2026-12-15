@@ -38,6 +38,7 @@ export function ChatApp() {
     const listRef = useRef<HTMLDivElement>(null)
     const lastTypingRef = useRef(0)
     const roomIdRef = useRef<number | null>(null)
+    const myIdRef = useRef<number | null>(null)
 
     // Efeito 1: abre o túnel uma vez; a limpeza desliga os listeners e desconecta
     useEffect(() => {
@@ -60,7 +61,6 @@ export function ChatApp() {
             }
             setError("Não foi possível conectar ao chat")
         }
-        const handleJoined = ({ roomId: joinedId }: { roomId: number }) => setIsJoined(joinedId === roomIdRef.current)
         const handleMessage = (message: ChatMessage) => {
             if (message.roomId !== roomIdRef.current) {
                 return
@@ -73,6 +73,8 @@ export function ChatApp() {
                 return
             }
             setOnline(users)
+            // Entrei de verdade quando eu mesmo apareço na lista de online da sala
+            setIsJoined(users.some(({ userId }) => userId === myIdRef.current))
         }
         const handleTyping = (payload: TypingPayload) => {
             if (payload.roomId !== roomIdRef.current) {
@@ -80,16 +82,13 @@ export function ChatApp() {
             }
             setTyping(payload)
         }
-        const handleChatError = ({ message }: { message: string }) => setError(message)
 
         socket.on("connect", handleConnect)
         socket.on("disconnect", handleDisconnect)
         socket.on("connect_error", handleConnectError)
-        socket.on("chat:joined", handleJoined)
         socket.on("chat:message", handleMessage)
         socket.on("chat:online", handleOnline)
         socket.on("chat:typing", handleTyping)
-        socket.on("chat:error", handleChatError)
         socketRef.current = socket
 
         return () => {
@@ -98,6 +97,11 @@ export function ChatApp() {
             socketRef.current = null
         }
     }, [])
+
+    // Guarda o meu id numa referência: os listeners do socket (criados uma vez) leem o valor atual
+    useEffect(() => {
+        myIdRef.current = me?.id ?? null
+    }, [me])
 
     // Efeito 2: ao escolher a sala, entra nela (chat:join) e carrega o histórico; a limpeza cancela a requisição
     useEffect(() => {

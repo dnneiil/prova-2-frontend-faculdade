@@ -18,11 +18,11 @@ export function usePaginated<T>(
 
     const result: Paginated<T> | null = data?.result ?? null
     const cache: CacheStatus = data?.cache ?? null
-    const hasNext = result?.next !== null && result?.next !== undefined
-    const hasPrevious = page > 1
+    const isNextAvailable = result?.next !== null && result?.next !== undefined
+    const isPreviousAvailable = page > 1
 
     const goNext = () => {
-        if (!hasNext) {
+        if (!isNextAvailable) {
             return
         }
         setPage(result?.next ?? page)
@@ -30,5 +30,5 @@ export function usePaginated<T>(
 
     const goPrevious = () => setPage((current) => Math.max(1, current - 1))
 
-    return { page, setPage, result, items: result?.data ?? [], cache, error, isLoading, refetch, hasNext, hasPrevious, goNext, goPrevious }
+    return { page, setPage, result, items: result?.data ?? [], cache, error, isLoading, refetch, isNextAvailable, isPreviousAvailable, goNext, goPrevious }
 }
